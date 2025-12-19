@@ -11,7 +11,7 @@ import com.sky.entity.DishFlavor;
 import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
-import com.sky.mapper.SetMealDishMapper;
+import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 import com.sky.vo.DishVO;
@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Slf4j
@@ -31,7 +32,7 @@ public class DishServiceImpl implements DishService {
     @Autowired
     private DishFlavorMapper dishFlavorMapper;
     @Autowired
-    private SetMealDishMapper setMealDishMapper;
+    private SetmealDishMapper setMealDishMapper;
     /**
      * 新增菜品，同时保存对应的口味数据
      * @param dishDTO
@@ -79,7 +80,7 @@ public class DishServiceImpl implements DishService {
         List<Dish> dishes = dishMapper.listByIds(ids);
 
         boolean hasEnabledDish = dishes.stream()
-                .anyMatch(dish -> dish.getStatus() == StatusConstant.ENABLE);
+                .anyMatch(dish -> Objects.equals(dish.getStatus(), StatusConstant.ENABLE));
         if (hasEnabledDish) {
             //起售中的菜品不能删除
             throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
@@ -148,5 +149,18 @@ public class DishServiceImpl implements DishService {
                 .status(status)
                 .build();
         dishMapper.update(dish);
+    }
+
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    public List<Dish> list(Long categoryId) {
+        Dish dish = Dish.builder()
+                .categoryId(categoryId)
+                .status(StatusConstant.ENABLE)
+                .build();
+        return dishMapper.list(dish);
     }
 }
