@@ -6,3 +6,8 @@ sky:
     database: sky_take_out
     username: root
     password: wyz567567
+aliyun:
+  oss:
+    bucket-name: wyz-tilas
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    region: cn-beijing
