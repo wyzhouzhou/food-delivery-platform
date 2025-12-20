@@ -9,6 +9,9 @@ sky:
   redis:
     host: localhost
     port: 6379
+  wechat:
+    appid: wx4e24911d4f993faf
+    secret: 150016072344b04a9a3482a01d8b4159
 aliyun:
   oss:
     bucket-name: wyz-tilas
