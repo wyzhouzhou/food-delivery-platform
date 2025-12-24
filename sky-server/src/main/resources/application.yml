@@ -47,6 +47,10 @@ sky:
   wechat:
     appid: ${sky.wechat.appid}
     secret: ${sky.wechat.secret}
+  shop:
+    address: 哈尔滨工业大学威海
+  baidu:
+    ak: Q4VpeU62EnV5qzJoYPHepo9NNGWJGqo8
 
 #阿里云OSS
 aliyun:
