@@ -65,6 +65,7 @@ public class DishServiceImpl implements DishService {
      * @param dishPageQueryDTO
      * @return
      */
+    //todo 这里前段传categoryId有问题
     public PageResult pageQuery(DishPageQueryDTO dishPageQueryDTO) {
         PageHelper.startPage(dishPageQueryDTO.getPage(),dishPageQueryDTO.getPageSize());
         Page<DishVO> page = dishMapper.pageQuery(dishPageQueryDTO);
